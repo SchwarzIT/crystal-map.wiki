@@ -21,12 +21,19 @@
     apt 'com.github.Kaufland.andcouchbaseentity:couchbase-entity:2.0.0'
     ```
 
-3. optional if you use Couchbase 2.x.x provides allready implemented connector
+3. optional if you use Couchbase 2.x.x (provides allready implemented connector)
     ```
     compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-connector:2.0.0'
     ```
 
-hint: for own connector see TODO
+
+   hint: for own connector see 
+
+   [**Connector**](https://github.com/Kaufland/andcouchbaseentity/blob/master/couchbase-entity-api/src/main/java/kaufland/com/coachbasebinderapi/PersistenceConfig.java)
+
+   [**Example**](https://github.com/Kaufland/andcouchbaseentity/blob/master/couchbase-entity-connector/src/main/java/kaufland/com/couchbaseentityconnector/Couchbase2Connector.java)
+
+
 
 4. Configure library 
 
