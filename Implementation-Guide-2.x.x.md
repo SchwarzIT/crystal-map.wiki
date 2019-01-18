@@ -23,7 +23,7 @@
 
 3. optional if you use Couchbase 2.x.x (provides allready implemented connector)
     ```
-    compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-connector:2.0.1'
+    compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-connector:2.0.1@aar'
     ```
 
 
