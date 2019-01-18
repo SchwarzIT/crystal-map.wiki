@@ -17,13 +17,13 @@
 2. Add gradle dependency
 
     ```
-    compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-api:2.0.0'
-    apt 'com.github.Kaufland.andcouchbaseentity:couchbase-entity:2.0.0'
+    compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-api:2.0.1'
+    apt 'com.github.Kaufland.andcouchbaseentity:couchbase-entity:2.0.1'
     ```
 
 3. optional if you use Couchbase 2.x.x (provides allready implemented connector)
     ```
-    compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-connector:2.0.0'
+    compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-connector:2.0.1'
     ```
 
 
