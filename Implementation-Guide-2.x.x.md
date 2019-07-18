@@ -17,8 +17,8 @@
 2. Add gradle dependency
 
 ```
-  compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-api:2.1.0'
-  apt 'com.github.Kaufland.andcouchbaseentity:couchbase-entity:2.1.0'
+  compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-api:2.2.0'
+  apt 'com.github.Kaufland.andcouchbaseentity:couchbase-entity:2.2.0'
 ```
 
 3. Optionally, if you use Couchbase 2.x.x (provides already implemented connector)
@@ -57,23 +57,16 @@ _Hint_: For other databases implement your own connector
 
  * Annotate classes to generate entities (all generated classes have the suffix Entity or Wrapper (used for child entities or map wrapping)
   
-``` java
-  @Entity(database = Application.DB)
-  public class Product {
-
-      @Constant(value = "type", constant = "product")
-      private String type;
-
-      @Field("name")
-      @Default("unknown")
-      private String name;
-
-      @Field("comments")
-      private List<UserComment> comments;
-
-      @Field(value = "image")
-      private Blob image;
-}
+``` kotlin
+@Entity(database = Application.DB)
+@Fields(
+        Field(name = "type", type = String::class, defaultValue = "product", readonly = true),
+        Field(name = "name", type = String::class),
+        Field("comments", type = UserComment::class, list = true),
+        Field(name = "image", type = Blob::class),
+        Field(name = "identifiers", type = String::class, list = true)
+)
+open class Product
 ```
 
  * Use generated classes and be happy :-)
