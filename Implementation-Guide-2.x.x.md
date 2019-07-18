@@ -24,7 +24,7 @@
 3. Optionally, if you use Couchbase 2.x.x (provides already implemented connector)
 
 ```
-  compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-connector:2.1.0@aar'
+  compile 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-connector:2.2.0@aar'
 ```
 
 _Hint_: For custom connectors see 
