@@ -18,7 +18,7 @@
 
 ```
   implementation 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-api:3.0.5'
-  apt 'com.github.Kaufland.andcouchbaseentity:couchbase-entity:3.0.5'
+  kapt 'com.github.Kaufland.andcouchbaseentity:couchbase-entity:3.0.5'
 ```
 
 3. Optionally, if you use Couchbase 2.x.x (provides already implemented connector)
