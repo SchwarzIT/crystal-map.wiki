@@ -17,14 +17,14 @@
 2. Add gradle dependency
 
 ```
-  implementation 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-api:3.0.5'
-  kapt 'com.github.Kaufland.andcouchbaseentity:couchbase-entity:3.0.5'
+  implementation 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-api:3.1.0'
+  kapt 'com.github.Kaufland.andcouchbaseentity:couchbase-entity:3.1.0'
 ```
 
 3. Optionally, if you use Couchbase 2.x.x (provides already implemented connector)
 
 ```
-  implementation 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-connector:3.0.5@aar'
+  implementation 'com.github.Kaufland.andcouchbaseentity:couchbase-entity-connector:3.1.0@aar'
 ```
 
 **NOTE**: For custom connectors see 
@@ -44,6 +44,7 @@
            PersistenceConfig.configure(object : Couchbase2Connector() {
             override fun getDatabase(name: String): Database {
                 if (DB == name) {
+                    //for better performance when using queries may consider create some Indexes
                     return database!!
                 }
                 throw RuntimeException("wrong db name defined!!")
@@ -65,7 +66,19 @@
         Field(name = "image", type = Blob::class),
         Field(name = "identifiers", type = String::class, list = true)
 )
-open class Product
+@Queries(
+        Query(fields = ["type"])
+)
+open class Product{
+
+    companion object{
+
+        @GenerateAccessor
+        fun someComplexQuery(param1 : String){
+            //do some heavy logic here
+        }
+    }
+}
 ```
 
  * Use generated classes and be happy :-)
@@ -112,3 +125,46 @@ ProductEntity.create().builder()
       Log.e(TAG, "failed to save Entity", e);
       }
  ```  
+
+### Queries
+
+By using the @Query annotation the Framework automatically generates static methods to execute this queries and returns the resulted entities
+
+ ``` kotlin
+@Fields(
+        Field(name = "type", type = String::class, defaultValue = "product", readonly = true),
+        Field(name = "name", type = String::class)
+)
+@Queries(
+        Query(fields = ["type"]),
+        Query(fields = ["type", "name"])
+)
+ ``` 
+
+Above Code generates Methods which can be used like
+
+ ``` kotlin
+val resultByType = MyEntity.findByType()
+val resultByTypeAndName = MyEntity.findbyTypeAndName("beer")
+ ``` 
+
+The Query generation may not fit all needs for this cases you can define a query by yourself and use the @GenerateAccessor annotation to make it available in the GeneratedEntity
+
+ ``` kotlin
+@Entity(database = "mydb_db")
+//Fields and Queries add them here
+open class Product{
+
+    companion object{
+
+        @GenerateAccessor
+        fun someComplexQuery(param1 : String){
+            //do some heavy logic here
+        }
+    }
+}
+```
+
+ ``` kotlin
+ProductEntity.someComplexQuery("Foo")
+```
