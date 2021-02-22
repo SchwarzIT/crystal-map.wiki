@@ -15,7 +15,7 @@ buildscript {
 
     ...
     ext {
-        entity_version = "4.0.0"
+        entity_version = "3.6.0"
     }
     repositories {
         ...
