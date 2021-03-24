@@ -122,3 +122,25 @@ By using the andcouchbaseentity deprecated annotation you get some nice gimmicks
 @Deprecated(replacedBy = NewArticle::class,  fields = [DeprecatedField(field = "unit", replacedBy = "new_unit")])
 open class BaseArticle
 ```
+
+## Generate Suspend functions for database interactions
+
+
+```kotlin
+kapt {
+    arguments {
+        arg("useSuspend", "false")
+    }
+}
+```
+
+## Generate Model documentation based on declared Entities/Mapwrappers
+
+```kotlin
+kapt {
+    arguments {
+        arg("entityframework.documentation.generated", "${buildDir.absolutePath}/entity") //path to generate documentation
+        arg("entityframework.documentation.fileName", "demo.html") //optional name for the generated html file
+    }
+}
+```
