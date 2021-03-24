@@ -16,8 +16,6 @@
 
 #### Add gradle dependency
 
-latest_version
-
 [![](https://jitpack.io/v/SchwarzIT/andcouchbaseentity.svg)](https://jitpack.io/#SchwarzIT/andcouchbaseentity)
 
 ```
