@@ -16,6 +16,10 @@
 
 #### Add gradle dependency
 
+latest_version
+
+[![](https://jitpack.io/v/SchwarzIT/andcouchbaseentity.svg)](https://jitpack.io/#SchwarzIT/andcouchbaseentity)
+
 ```
   implementation 'com.github.schwarzit.andcouchbaseentity:couchbase-entity-api:${latest_version}'
   kapt 'com.github.schwarzit.andcouchbaseentity:couchbase-entity:${latest_version}'
