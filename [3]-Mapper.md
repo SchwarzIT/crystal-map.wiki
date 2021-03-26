@@ -6,7 +6,10 @@ That way it's possible to persist a current application-state to make it restora
 
 ### How to use
 
-Check general setup [LINK]
+Add dependencies and base configurations
+
+
+Check [**General Setup**](https://github.com/SchwarzIT/andcouchbaseentity/wiki/%5B1%5D-Setup)
 
 
 #### Annotate Class
