@@ -21,4 +21,6 @@
 ```
   implementation "com.github.SchwarzIT.crystal-map:crystal-map-api:$latest_version"
   kapt 'com.github.SchwarzIT.crystal-map:crystal-map-processor:${latest_version}'
+  //optional CouchbaseLite Connector
+  implementation "com.github.SchwarzIT.crystal-map:crystal-map-couchbase-connector:${latest_version}@aar"
 ```
