@@ -168,3 +168,39 @@ open class Product{
  ``` kotlin
 ProductEntity.someComplexQuery("Foo")
 ```
+
+### Schemas
+
+By using the `@SchemaClass` annotation the Framework automatically generates a class that contains all the fields as properties.
+The fields are mapped to one of four types, determined by the parameters provided for each field, along with a generic derived from the "type" parameter.  
+
+The type is determined based on the following criteria:
+1. **CMList**: When the "list" parameter is marked as true.
+2. **CMObject**: If the "type" parameter is assigned to another class that also has the `@SchemaClass` annotation.
+3. **CMObjectList**: When both the "list" parameter is true and the "type" parameter is set to a class that is annotated with `@SchemaClass`.
+4. **CMField**: When none of the above apply.
+
+If a defaultValue is given, it also creates a default property for this field.
+
+``` kotlin
+@SchemaClass
+@Fields(
+        Field(name = "type", type = String::class, defaultValue = "product", readonly = true),
+        Field(name = "name", type = String::class)
+)
+class Product
+``` 
+
+The Code above generates a class like this:
+
+``` kotlin
+open class ProductSchema(
+    path: String = ""
+) : Schema {
+    val DEFAULT_TYPE: String = "product"
+
+    val type: CMField<String> = CMField("type", path)
+
+    val name: CMField<String> = CMField("name", path)
+}
+``` 
