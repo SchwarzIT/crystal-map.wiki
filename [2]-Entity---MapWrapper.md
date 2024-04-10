@@ -180,7 +180,7 @@ The type is determined based on the following criteria:
 3. **CMObjectList**: When both the "list" parameter is true and the "type" parameter is set to a class that is annotated with `@SchemaClass`.
 4. **CMField**: When none of the above apply.
 
-If a defaultValue is given, it also creates a default property for this field.
+If there is a defaultValue given to a Field, it also creates a default property for this field.
 
 ``` kotlin
 @SchemaClass
@@ -203,4 +203,9 @@ open class ProductSchema(
 
     val name: CMField<String> = CMField("name", path)
 }
+``` 
+This class can then be used like this:
+``` kotlin
+val productSchema = ProductSchema()
+val productNameField = productSchema.name
 ``` 
