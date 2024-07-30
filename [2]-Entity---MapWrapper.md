@@ -82,7 +82,8 @@ open class Product{
 ```
 
  * Use generated classes and be happy :-)
- ### There are two different ways to interact with the entity / mapWrapper
+
+## There are two different ways to interact with the entity / mapWrapper
  
 * Example 1: use fluent API to modify multiple properties. 
 
@@ -126,7 +127,7 @@ ProductEntity.create().builder()
       }
  ```  
 
-### Queries
+## Queries
 
 By using the @Query annotation the Framework automatically generates static methods to execute this queries and returns the resulted entities
 
@@ -169,7 +170,7 @@ open class Product{
 ProductEntity.someComplexQuery("Foo")
 ```
 
-### Schemas
+## Schemas
 
 By using the `@SchemaClass` annotation the Framework automatically generates a class that contains all the fields as properties.
 The fields are mapped to one of four types, determined by the parameters provided for each field, along with a generic derived from the "type" parameter.  
@@ -209,3 +210,74 @@ This class can then be used like this:
 val productSchema = ProductSchema()
 val productNameField = productSchema.name
 ``` 
+
+## TypeConverters (since Crystal-Map 4.0.0)
+
+Crystal-Map stores data in maps as one of the following types:
+```
+String
+Boolean
+Number
+Map
+Any
+```
+
+Any other type that is used in a `Field` annotation requires a TypeConverter to be defined. Crystal-Map ensures this at annotation processing time.
+
+A TypeConverter can be defined using the annotation `@TypeConverter`. This annotation should be placed on an abstract or open class that implements the `ITypeConverter` interface. The generic type parameters of the interface specify the type we want to convert to (i.e. the one that is used in the `Field` annotation) and the type that should be used in the map (i.e. one of the types described above). The following is an example that converts between `LocalDate` and `String`.
+
+``` kotlin
+@TypeConverter
+abstract class LocalDateConverter : ITypeConverter<LocalDate, String> {
+    override fun write(value: LocalDate?): String? =
+        value?.toString()
+
+    override fun read(value: String?): LocalDate? = value?.let { LocalDate.parse(it) }
+}
+```
+
+This will generate a Kotlin object that will be used in the generated Entities and Wrappers
+
+``` kotlin
+public object LongConverterInstance : LongConverter()
+```
+
+### TypeConverter Import/Export
+
+In order to facilitate the usage of TypeConverters across modules and projects, they can be exported in the source module and imported in the target module. 
+
+A TypeConverter export can be defined with the `@TypeConverterExporter` annotation. The annotation should be placed on an interface.
+``` kotlin
+@TypeConverterExporter
+interface DummyTypeConverters
+```
+This will generate a Kotlin class that includes all specified TypeConverters in a format that can be used by the annotation processor:
+``` kotlin
+public class DummyTypeConvertersInstance : DummyTypeConverters, ITypeConverterExporter {
+  override val typeConverters: Map<KClass<*>, ITypeConverter<*, *>>
+    get() = mapOf(
+      Date::class to DummyDateConverterInstance,
+    )
+
+  override val typeConverterImportables: List<TypeConverterImportable>
+    get() = listOf(
+      TypeConverterImportable(
+        ClassNameDefinition("com.schwarz.crystaldummy.customtypes", "DummyDateConverterInstance"), 
+        ClassNameDefinition("java.util", "Date"), 
+        ClassNameDefinition("kotlin", "Number")
+      ),
+    )
+}
+```
+
+The `@TypeConverterImporter` can then be used to import the exported TypeConverters. For this, the aforementioned class is passed as a parameter to the annotation.
+
+```kotlin
+@TypeConverterImporter(DummyTypeConvertersInstance::class)
+interface DummyTypeConverterImporter
+```
+
+The exported TypeConverters will then be added to the list of available converters and used by the annotation processor.
+
+
+
