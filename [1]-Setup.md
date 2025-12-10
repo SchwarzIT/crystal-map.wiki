@@ -20,7 +20,10 @@
 
 ```
   implementation "com.github.SchwarzIT.crystal-map:crystal-map-api:$latest_version"
-  kapt 'com.github.SchwarzIT.crystal-map:crystal-map-processor:${latest_version}'
+  //latest and greatest ksp processor to see how to setup ksp see https://kotlinlang.org/docs/ksp-quickstart.html
+  ksp("com.github.SchwarzIT.crystal-map:crystal-map-ksp:${latest_version}")
+  //legacy kapt version of the processor
+  //kapt 'com.github.SchwarzIT.crystal-map:crystal-map-processor:${latest_version}'
   //optional CouchbaseLite Connector
   implementation "com.github.SchwarzIT.crystal-map:crystal-map-couchbase-connector:${latest_version}@aar"
 ```
